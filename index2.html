@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildWithCode62 | Professional Web Development</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        :root {
+            --dark-green: #0d2618;
+            --medium-green: #1e3f2d;
+            --light-green: #2d5a41;
+            --accent: #4ade80;
+        }
+        
+        body {
+            background-color: var(--dark-green);
+            color: #e2e8f0;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--medium-green) 0%, var(--dark-green) 100%);
+        }
+        
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234ade80' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #4ade80;
+            transform: translateY(-2px);
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(74, 222, 128, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .bg-dark-green {
+            background-color: var(--dark-green);
+        }
+        
+        .bg-medium-green {
+            background-color: var(--medium-green);
+        }
+        
+        .bg-light-green {
+            background-color: var(--light-green);
+        }
+        
+        .text-accent {
+            color: var(--accent);
+        }
+        
+        .border-accent {
+            border-color: var(--accent);
+        }
+        
+        .project-image {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
+        }
+        
+        .code-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid var(--accent);
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent); }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 15px 25px;
+            background: var(--light-green);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transform: translateX(400px);
+            transition: transform 0.4s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #4ade80, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .email-highlight {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            word-break: break-all;
+        }
+        
+        .email-highlight:hover {
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .email-highlight {
+                font-size: 1.8rem;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .hero-pattern {
+                padding: 20px 10px;
+            }
+            
+            .floating-circle {
+                display: none; /* Hide floating circles on mobile for better performance */
+            }
+            
+            .mobile-menu-fix {
+                position: fixed;
+                top: 64px;
+                left: 0;
+                width: 100%;
+                z-index: 49;
+            }
+            
+            .mobile-nav-height {
+                height: auto;
+                min-height: 100vh;
+                padding-top: 80px;
+                padding-bottom: 40px;
+            }
+            
+            .mobile-text-adjust {
+                font-size: 1.8rem;
+            }
+            
+            .mobile-padding {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            
+            .mobile-margin {
+                margin-top: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .mobile-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .mobile-center {
+                text-align: center;
+            }
+            
+            .mobile-card-padding {
+                padding: 20px;
+            }
+            
+            .mobile-section-padding {
+                padding-top: 100px;
+                padding-bottom: 50px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .mobile-text-adjust {
+                font-size: 1.5rem;
+            }
+            
+            .email-highlight {
+                font-size: 1.4rem;
+            }
+            
+            .mobile-button-adjust {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark-green">
+    <!-- Navigation -->
+    <nav class="bg-medium-green shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-white">
+                        <i class="fas fa-code text-accent mr-2"></i> <span class="logo-text">BuildWithCode62</span>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#" class="nav-link text-gray-300 hover:text-accent px-3 py-2 font-medium" onclick="showPage('home')">Home</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-accent px-3 py-2 font-medium" onclick="showPage('services')">Services</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-accent px-3 py-2 font-medium" onclick="showPage('portfolio')">Portfolio</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-accent px-3 py-2 font-medium" onclick="showPage('about')">About</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-accent px-3 py-2 font-medium" onclick="showPage('contact')">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-accent focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-medium-green border-t border-light-green mobile-menu-fix">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#" class="block px-3 py-2 text-gray-300 hover:text-accent font-medium" onclick="showPage('home'); toggleMobileMenu()">Home</a>
+                <a href="#" class="block px-3 py-2 text-gray-300 hover:text-accent font-medium" onclick="showPage('services'); toggleMobileMenu()">Services</a>
+                <a href="#" class="block px-3 py-2 text-gray-300 hover:text-accent font-medium" onclick="showPage('portfolio'); toggleMobileMenu()">Portfolio</a>
+                <a href="#" class="block px-3 py-2 text-gray-300 hover:text-accent font-medium" onclick="showPage('about'); toggleMobileMenu()">About</a>
+                <a href="#" class="block px-3 py-2 text-gray-300 hover:text-accent font-medium" onclick="showPage('contact'); toggleMobileMenu()">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active mobile-nav-height">
+        <!-- Hero Section -->
+        <section class="gradient-bg hero-pattern min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+            <div class="floating-elements">
+                <div class="floating-circle w-20 h-20 top-20 left-10" style="animation-delay: 0s;"></div>
+                <div class="floating-circle w-16 h-16 top-40 right-20" style="animation-delay: 2s;"></div>
+                <div class="floating-circle w-12 h-12 bottom-40 left-1/4" style="animation-delay: 4s;"></div>
+                <div class="floating-circle w-24 h-24 bottom-20 right-10" style="animation-delay: 1s;"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8 relative z-10 mobile-padding">
+                <div class="bg-light-green text-white px-8 py-6 rounded-2xl mb-8 fade-in shadow-2xl">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4 mobile-text-adjust">
+                        <i class="fas fa-rocket text-accent mr-2"></i> Professional Web Development
+                    </h1>
+                    <p class="text-xl md:text-2xl font-semibold text-accent">
+                        Special Launch Offer!
+                    </p>
+                    <p class="text-lg mt-4 text-gray-300 typewriter">Transforming Ideas into Digital Reality</p>
+                </div>
+                
+                <div class="bg-medium-green/90 backdrop-blur-sm rounded-2xl p-8 mb-8 fade-in shadow-2xl" style="animation-delay: 0.2s;">
+                    <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+                        At <span class="text-accent font-bold">BuildWithCode62</span>, we create responsive, user-friendly websites that help businesses and individuals grow online. Our modern designs and cutting-edge technology ensure your digital presence stands out.
+                    </p>
+                </div>
+                
+                <div class="bg-light-green text-white px-8 py-6 rounded-2xl mb-8 fade-in pulse-animation shadow-2xl" style="animation-delay: 0.4s;">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-2">
+                        <i class="fas fa-gift text-accent mr-2"></i> Special Offer: 20% Discount for Our First 3 Customers!
+                    </h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-8 fade-in" style="animation-delay: 0.6s;">
+                    <div class="bg-medium-green/90 backdrop-blur-sm rounded-xl p-6 shadow-xl">
+                        <h3 class="text-xl font-bold text-white mb-4">Why Choose Us?</h3>
+                        <div class="space-y-3 text-left">
+                            <div class="flex items-center">
+                                <span class="text-accent mr-3"><i class="fas fa-check-circle"></i></span>
+                                <span class="text-gray-300">Affordable pricing</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-accent mr-3"><i class="fas fa-check-circle"></i></span>
+                                <span class="text-gray-300">Modern & mobile-friendly design</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-accent mr-3"><i class="fas fa-check-circle"></i></span>
+                                <span class="text-gray-300">Fast delivery</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-accent mr-3"><i class="fas fa-check-circle"></i></span>
+                                <span class="text-gray-300">Support after delivery</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-medium-green/90 backdrop-blur-sm rounded-xl p-6 shadow-xl">
+                        <h3 class="text-xl font-bold text-white mb-4">Quick Contact</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <span class="text-accent mr-3"><i class="fas fa-envelope"></i></span>
+                                <span class="text-gray-300">buildwithcode62@gmail.com</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-accent mr-3"><i class="fab fa-instagram"></i></span>
+                                <span class="text-gray-300">@bulidwithcode.62</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="showPage('contact')" class="bg-gradient-to-r from-green-500 to-accent hover:from-green-600 hover:to-green-400 text-white font-bold py-4 px-8 rounded-full text-xl shadow-2xl transform hover:scale-105 transition-all duration-300 fade-in mobile-button-adjust" style="animation-delay: 0.8s;">
+                    <i class="fas fa-paper-plane mr-2"></i> Let's Build Your Website Today!
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page mobile-nav-height">
+        <section class="py-20 pt-32 bg-dark-green mobile-section-padding">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-padding">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 mobile-text-adjust">Our Services</h2>
+                    <p class="text-xl text-gray-400 max-w-3xl mx-auto">We offer comprehensive web development solutions tailored to your needs</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mobile-grid">
+                    <div class="bg-medium-green rounded-2xl p-8 shadow-xl card-hover border border-light-green mobile-card-padding">
+                        <div class="code-icon"><i class="fas fa-globe"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Website Development</h3>
+                        <p class="text-gray-400 mb-6">Custom websites built with modern technologies, responsive design, and optimized performance.</p>
+                        <div class="text-accent font-semibold">Starting at $299</div>
+                    </div>
+                    
+                    <div class="bg-medium-green rounded-2xl p-8 shadow-xl card-hover border border-light-green mobile-card-padding">
+                        <div class="code-icon"><i class="fas fa-shopping-cart"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-4">E-commerce Solutions</h3>
+                        <p class="text-gray-400 mb-6">Complete online stores with payment integration, inventory management, and user-friendly interfaces.</p>
+                        <div class="text-accent font-semibold">Starting at $599</div>
+                    </div>
+                    
+                    <div class="bg-medium-green rounded-2xl p-8 shadow-xl card-hover border border-light-green mobile-card-padding">
+                        <div class="code-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Mobile Optimization</h3>
+                        <p class="text-gray-400 mb-6">Ensure your website looks perfect on all devices with responsive design and mobile-first approach.</p>
+                        <div class="text-accent font-semibold">Starting at $199</div>
+                    </div>
+                    
+                    <div class="bg-medium-green rounded-2xl p-8 shadow-xl card-hover border border-light-green mobile-card-padding">
+                        <div class="code-icon"><i class="fas fa-paint-brush"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-4">UI/UX Design</h3>
+                        <p class="text-gray-400 mb-6">Beautiful, intuitive designs that provide excellent user experience and drive conversions.</p>
+                        <div class="text-accent font-semibold">Starting at $249</div>
+                    </div>
+                    
+                    <div class="bg-medium-green rounded-2xl p-8 shadow-xl card-hover border border-light-green mobile-card-padding">
+                        <div class="code-icon"><i class="fas fa-tachometer-alt"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Performance Optimization</h3>
+                        <p class="text-gray-400 mb-6">Speed up your website with advanced optimization techniques for better user experience and SEO.</p>
+                        <div class="text-accent font-semibold">Starting at $149</div>
+                    </div>
+                    
+                    <div class="bg-medium-green rounded-2xl p-8 shadow-xl card-hover border border-light-green mobile-card-padding">
+                        <div class="code-icon"><i class="fas fa-tools"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Maintenance & Support</h3>
+                        <p class="text-gray-400 mb-6">Ongoing support, updates, and maintenance to keep your website running smoothly and securely.</p>
+                        <div class="text-accent font-semibold">Starting at $99/month</div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <button onclick="showPage('contact')" class="bg-gradient-to-r from-green-500 to-accent hover:from-green-600 hover:to-green-400 text-white font-bold py-4 px-8 rounded-full text-xl shadow-xl transform hover:scale-105 transition-all duration-300 mobile-button-adjust">
+                        Get Your Custom Quote
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Portfolio Page -->
+    <div id="portfolio" class="page mobile-nav-height">
+        <section class="py-20 pt-32 bg-medium-green mobile-section-padding">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mobile-padding">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 mobile-text-adjust">Our Portfolio</h2>
+                    <p class="text-xl text-gray-400 max-w-3xl mx-auto">Check out some of our recent projects and see the quality of work we deliver</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mobile-grid">
+                    <div class="bg-dark-green rounded-2xl overflow-hidden shadow-xl card-hover border border-light-green">
+                        <div class="h-48 bg-gradient-to-br from-green-600 to-accent flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Business Website" class="project-image">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">Business Website</h3>
+                            <p class="text-gray-400 mb-4">Modern corporate website with responsive design and contact forms.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">HTML/CSS</span>
+                                <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-dark-green rounded-2xl overflow-hidden shadow-xl card-hover border border-light-green">
+                        <div class="h-48 bg-gradient-to-br from-green-600 to-accent flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="E-commerce Store" class="project-image">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">E-commerce Store</h3>
+                            <p class="text-gray-400 mb-4">Full-featured online store with shopping cart and payment integration.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">React</span>
+                                <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">Node.js</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-dark-green rounded-2xl overflow-hidden shadow-xl card-hover border border-light-green">
+                        <div class="h-48 bg-gradient-to-br from-green-600 to-accent flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Mobile App Landing" class="project-image">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">Mobile App Landing</h3>
+                            <p class="text-gray-400 mb-4">Attractive landing page for mobile app with download links and features.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">Vue.js</span>
+                                <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">Tailwind</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-dark-green rounded-2xl overflow-hidden shadow-xl card-hover border border-light-green">
+                        <div class="h-48 bg-gradient-to-br from-green-600 to-accent flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Restaurant Website" class="project-image">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">Restaurant Website</h3>
+                            <p class="text-gray-400 mb-4">Beautiful restaurant website with menu, reservations, and online ordering.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">WordPress</span>
+                                <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">PHP</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-dark-green rounded-2xl overflow-hidden shadow-xl card-hover border border-light-green">
+                        <div class="h-48 bg-gradient-to-br from-green-600 to-accent flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Portfolio Website" class="project-image">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">Portfolio Website</h3>
+                            <p class="text-gray-400 mb-4">Personal portfolio showcasing creative work with smooth animations.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">CSS3</span>
+                                <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">GSAP</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-dark-green rounded-2xl overflow-hidden shadow-xl card-hover border border-light-green">
+                        <div class="h-48 bg-gradient-to-br from-green-600 to-accent flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Educational Platform" class="project-image">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">Educational Platform</h3>
+                            <p class="text-gray-400 mb-4">Online learning platform with course management and student dashboard.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">Angular</span>
+                                <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <button onclick="showPage('contact')" class="bg-gradient-to-r from-green-500 to-accent hover:from-green-600 hover:to-green-400 text-white font-bold py-4 px-8 rounded-full text-xl shadow-xl transform hover:scale-105 transition-all duration-300 mobile-button-adjust">
+                        Start Your Project
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page mobile-nav-height">
+        <section class="py-20 pt-32 bg-dark-green mobile-section-padding">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mobile-padding">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 mobile-text-adjust">About BuildWithCode62</h2>
+                    <p class="text-xl text-gray-400">Get to know the team behind the code</p>
+                </div>
+                
+                <div class="bg-medium-green rounded-2xl p-8 md:p-12 shadow-xl border border-light-green">
+                    <div class="grid md:grid-cols-2 gap-12 items-center mobile-grid">
+                        <div class="mobile-center">
+                            <div class="w-48 h-48 mx-auto bg-gradient-to-br from-green-600 to-accent rounded-full flex items-center justify-center text-white text-8xl shadow-2xl">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-3xl font-bold text-white mb-6 mobile-center">Hi, We're BuildWithCode62!</h3>
+                            <div class="space-y-4 text-gray-300 text-lg leading-relaxed">
+                                <p>We're a passionate team of web developers dedicated to creating stunning digital experiences. We've dedicated countless hours to mastering modern web technologies and delivering exceptional results for our clients.</p>
+                                
+                                <p>Our journey started with curiosity about how websites work, and it quickly became our passion. We believe that great websites should be beautiful, functional, and accessible to everyone.</p>
+                                
+                                <p>We specialize in creating responsive, modern websites that not only look amazing but also perform exceptionally well. Every project we take on is an opportunity to learn something new and deliver exceptional value to our clients.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12 grid md:grid-cols-3 gap-8 mobile-grid">
+                        <div class="text-center">
+                            <div class="code-icon"><i class="fas fa-bullseye"></i></div>
+                            <h4 class="text-xl font-bold text-white mb-2">Mission</h4>
+                            <p class="text-gray-400">To help businesses and individuals establish a strong online presence with beautiful, functional websites.</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="code-icon"><i class="fas fa-lightbulb"></i></div>
+                            <h4 class="text-xl font-bold text-white mb-2">Vision</h4>
+                            <p class="text-gray-400">To become a trusted web development partner known for quality, creativity, and exceptional customer service.</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="code-icon"><i class="fas fa-star"></i></div>
+                            <h4 class="text-xl font-bold text-white mb-2">Values</h4>
+                            <p class="text-gray-400">Quality, affordability, timely delivery, and ongoing support for every client, no matter the project size.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 bg-medium-green rounded-2xl p-8 shadow-xl border border-light-green">
+                    <h3 class="text-2xl font-bold text-white mb-6 text-center">Our Skills</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mobile-grid">
+                        <div class="text-center p-4 bg-dark-green rounded-xl border border-light-green">
+                            <div class="code-icon"><i class="fab fa-html5"></i></div>
+                            <div class="font-semibold text-white">HTML/CSS</div>
+                        </div>
+                        <div class="text-center p-4 bg-dark-green rounded-xl border border-light-green">
+                            <div class="code-icon"><i class="fab fa-js"></i></div>
+                            <div class="font-semibold text-white">JavaScript</div>
+                        </div>
+                        <div class="text-center p-4 bg-dark-green rounded-xl border border-light-green">
+                            <div class="code-icon"><i class="fab fa-react"></i></div>
+                            <div class="font-semibold text-white">React</div>
+                        </div>
+                        <div class="text-center p-4 bg-dark-green rounded-xl border border-light-green">
+                            <div class="code-icon"><i class="fas fa-paint-brush"></i></div>
+                            <div class="font-semibold text-white">UI/UX Design</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <button onclick="showPage('contact')" class="bg-gradient-to-r from-green-500 to-accent hover:from-green-600 hover:to-green-400 text-white font-bold py-4 px-8 rounded-full text-xl shadow-xl transform hover:scale-105 transition-all duration-300 mobile-button-adjust">
+                        Let's Work Together
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page mobile-nav-height">
+        <section class="py-20 pt-32 bg-medium-green mobile-section-padding">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mobile-padding">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 mobile-text-adjust">Get In Touch</h2>
+                    <p class="text-xl text-gray-400">Ready to start your project? Email us directly!</p>
+                </div>
+                
+                <div class="grid md:grid-cols-1 gap-12">
+                    <div class="bg-gradient-to-br from-green-600 to-accent rounded-2xl p-12 text-white border border-green-400 text-center mobile-card-padding">
+                        <i class="fas fa-envelope text-6xl mb-6"></i>
+                        <h3 class="text-3xl font-bold mb-4 mobile-text-adjust">Email Us Directly</h3>
+                        
+                        <div class="my-8">
+                            <a href="mailto:buildwithcode62@gmail.com" class="email-highlight">
+                                buildwithcode62@gmail.com
+                            </a>
+                        </div>
+                        
+                        <p class="text-xl text-green-100 mb-8">Send us your project requirements and we'll get back to you within 24 hours with a quote!</p>
+                        
+                        <div class="mt-8 p-6 bg-white/10 rounded-xl backdrop-blur-sm border border-green-400/30 max-w-2xl mx-auto">
+                            <h4 class="font-bold text-2xl mb-4"><i class="fas fa-gift mr-2"></i> Special Launch Offer!</h4>
+                            <p class="text-green-100 text-lg">20% discount for our first 3 customers. Don't miss out on this limited-time offer!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 text-center">
+                    <div class="bg-dark-green rounded-2xl p-8 border border-light-green mobile-card-padding">
+                        <h3 class="text-2xl font-bold text-white mb-4">Why Choose BuildWithCode62?</h3>
+                        <div class="grid md:grid-cols-4 gap-6 mobile-grid">
+                            <div class="text-center">
+                                <div class="code-icon"><i class="fas fa-dollar-sign"></i></div>
+                                <div class="font-semibold text-white">Affordable Pricing</div>
+                                <div class="text-gray-400 text-sm">Quality work at competitive rates</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="code-icon"><i class="fas fa-bolt"></i></div>
+                                <div class="font-semibold text-white">Fast Delivery</div>
+                                <div class="text-gray-400 text-sm">Quick turnaround times</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="code-icon"><i class="fas fa-mobile-alt"></i></div>
+                                <div class="font-semibold text-white">Mobile-Friendly</div>
+                                <div class="text-gray-400 text-sm">Responsive on all devices</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="code-icon"><i class="fas fa-hands-helping"></i></div>
+                                <div class="font-semibold text-white">Ongoing Support</div>
+                                <div class="text-gray-400 text-sm">Help after project completion</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 bg-medium-green rounded-2xl p-8 border border-light-green mobile-card-padding">
+                    <h3 class="text-2xl font-bold text-white mb-6 text-center">What to Include in Your Email</h3>
+                    <div class="grid md:grid-cols-2 gap-6 text-gray-300 mobile-grid">
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-accent mr-2"><i class="fas fa-check-circle"></i></span>
+                                <span>Your name and contact information</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-accent mr-2"><i class="fas fa-check-circle"></i></span>
+                                <span>Type of website you need (business, portfolio, e-commerce, etc.)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-accent mr-2"><i class="fas fa-check-circle"></i></span>
+                                <span>Your preferred timeline for the project</span>
+                            </li>
+                        </ul>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-accent mr-2"><i class="fas fa-check-circle"></i></span>
+                                <span>Any specific features or functionality required</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-accent mr-2"><i class="fas fa-check-circle"></i></span>
+                                <span>Examples of websites you like (if any)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-accent mr-2"><i class="fas fa-check-circle"></i></span>
+                                <span>Your budget range (if you have one in mind)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Add fade-in animation to elements
+            setTimeout(() => {
+                const elements = document.querySelectorAll('#' + pageId + ' .fade-in');
+                elements.forEach((el, index) => {
+                    el.style.animationDelay = (index * 0.1) + 's';
+                    el.classList.add('fade-in');
+                });
+            }, 100);
+        }
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Initialize page animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach((el, index) => {
+                el.style.animationDelay = (index * 0.1) + 's';
+            });
+        });
+    </script>
+</body>
+</html>
